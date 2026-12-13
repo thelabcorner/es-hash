@@ -253,10 +253,12 @@ An update error invalidates that hasher; later reads throw rather than return a 
 ### Accelerator / native gate
 
 - `ESHASH.espack` — present on the ESPACK accelerator artifact; records the automatic adoption result.
-- `ESHASH.useEspack(options?)` — re-adopts the ESPACK-owned `ESHASHNative` handle. SHA-256 is native by default; pass `{ crc32: true }` to opt CRC-32 into the native file lane.
+- `ESHASH.useEspack(options?)` — re-adopts the ESPACK-owned `ESHASHNative` handle (accelerator only). SHA-256 is native by default; pass `{ crc32: true }` to opt CRC-32 into the native file lane.
 - `ESHASH.nativeStatus()` — reports the active ABI, path, ownership source, and per-algorithm routing.
 - `ESHASH.unloadNative()` — unloads a directly-owned DLL, but only detaches ESHASH from an ESPACK-owned handle. ESPACK remains the authority for its cached library.
 - `ESHASH.loadNative(path?)` — compatibility/development lane for an explicitly deployed raw DLL; it retains the historical behavior of enabling both one-shot byte algorithms.
+
+The developer contract is the "Using ESHASH" section at the bottom of this file.
 
 ---
 
@@ -465,3 +467,72 @@ GPL-3.0-or-later. See [LICENSE](LICENSE).
 ---
 
 <p align="center"><small>ESHASH: ExtendScript Hash. Byte-defined inputs, spec-defined digests, engine-measured output.</small></p>
+
+## Using ESHASH
+
+ESHASH supplies streaming and one-shot CRC-32/ISO-HDLC and SHA-256 for Adobe ExtendScript (ES3) hosts such as Illustrator. It treats byte data and text as distinct inputs: the byte APIs accept strings whose code units are strictly 0-255; the text APIs perform UTF-8 encoding (replacing unpaired surrogates with U+FFFD).
+
+**Non-goals**: It is not a MAC, password hash, KDF, or authentication primitive. The byte API is not an implicit text encoder.
+
+**Version and license**: 0.2.0 (package.json), GPL-3.0-or-later (see LICENSE).
+
+**Commands** (package.json scripts):
+- `npm install`
+- `npm run build` — produces pure `dist/ESHASH.jsx` and Node `dist/eshash-core.esm.mjs`
+- `npm run build:native` — builds the optional x64 Windows DLL (requires MSVC)
+- `npm run build:accel:strict` — produces the self-contained ESPACK accelerator (`dist/ESHASH.accel.jsx` + minified variant)
+- `npm run typecheck`, `npm test`, `npm run live-verify`, `npm run benchmark:native:live`, `npm run accel:contract`
+
+Load with `#include "ESHASH.jsx"` (or the accelerator bundle). For Node import the ESM entry.
+
+**Public API**:
+
+```jsx
+// One-shot
+var h = ESHASH.sha256Text("hello");           // 64 lowercase hex string
+var h = ESHASH.sha256Bytes("\0\xff");         // bytes only (0-255)
+var c = ESHASH.crc32Text("hello");            // unsigned 32-bit integer
+var c = ESHASH.crc32Bytes("\0\xff");
+
+// Streaming
+var s = ESHASH.createSha256();
+s.updateText("hello").updateBytes("\0");
+var final = s.digest();                       // repeatable after first call
+
+var c = ESHASH.createCrc32();
+c.updateText("hello");
+var n = c.digest();                           // number
+var hx = c.hexDigest();                       // 8 lowercase hex
+```
+
+**Native acceleration** (accelerator or after loadNative):
+- `ESHASH.loadNative(path?)` — loads DLL and enables native `sha256Bytes`/`crc32Bytes`.
+- `ESHASH.nativeStatus()` — returns `{loaded, path, error, abiRevision:1, routes:{sha256,crc32}, source, owned}`.
+- `ESHASH.unloadNative()` — unloads only libraries owned by ESHASH.
+- `ESHASH.useEspack({crc32:true})` — (accelerator only) adopts ESPACK-owned handle.
+
+**CLI flags that exist**:
+- Build scripts: `--accel`, `--require-accel` (eshash-build.mjs), `-Name` (build-native.ps1).
+
+**On-disk formats**:
+- `ESHASHNative.current`: exactly 33-char ASCII filename (no trailing newline).
+- ESPACK manifest v2 (JSON).
+- Standard PE x64 DLL exposing ESABI functions.
+- UTF-8 JSX bundles with banner comment.
+- `ESABI_PIN`: key=value file (commit, hashes, version).
+
+**Errors**:
+- `TypeError` — non-string argument.
+- `RangeError` — code unit > 255 or SHA-256 input >= 2^64 bits.
+- `Error` — finalized hasher, ABI mismatch (version/abiRevision != 1), native failure, temp-file error.
+- Native layer returns `ESABI_OK = 0`, `ESABI_ERR_BAD_ARGUMENTS = 20`, `ESABI_ERR_IO = 52`, `ESABI_ERR_OUT_OF_MEMORY = -28`.
+
+**Hard limits**:
+- SHA-256: < 2^64 bits.
+- Byte strings: every code unit must be 0-255.
+- SHA digest: exactly 64 lowercase hexadecimal characters.
+- CRC result: integer 0 to 4294967295 inclusive.
+- Manifest name: exactly 33 characters matching the ESHASHNative_ pattern.
+- ABI: library.version === 1 and abiRevision() === 1.
+
+**Hashes implemented**: Only CRC-32/ISO-HDLC (reflected polynomial 0xEDB88320, init/final XOR 0xFFFFFFFF) and SHA-256 (FIPS 180-4). No SHA-1, SHA-512, MD5, or HMAC.
