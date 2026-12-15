@@ -1,0 +1,91 @@
+{
+  "repo": "es-hash",
+  "title": "ESHASH",
+  "subtitle": "Streaming CRC-32. SHA-256.",
+  "description": "One input perturbation propagates into a distinct SHA-256 bit field.",
+  "versions": {
+    "sieve": "15ce4ab6d9b5021e63f156a1c1683f36158a179f",
+    "phasor": "00c45d604b15c9178000f2b9d264e4b5a2deba2d"
+  },
+  "viewBox": [
+    0,
+    0,
+    1200,
+    400
+  ],
+  "duration": 10000,
+  "fps": 16,
+  "svgSha256": "92876fef7cc22a046ed724197d7dea98b1d70e7eeb3c2cd00cf1eec9f7e3313e",
+  "stillSha256": "db990156cb9adca81c2d2f913038acc9b8fc70829257f436fbc33dc5c9f01b15",
+  "sieveReport": {
+    "strategy": "cohorts",
+    "objective": "playback",
+    "width": 216,
+    "height": 156,
+    "columns": 216,
+    "rows": 156,
+    "cells": 33696,
+    "intervals": 160,
+    "sampleCount": 5425056,
+    "durationMs": 10000,
+    "fps": 16,
+    "bytes": 178710,
+    "staticCells": 31633,
+    "dynamicCells": 2063,
+    "changedCells": 4458,
+    "loopSeamCells": 0,
+    "cohorts": 297,
+    "tracks": 297,
+    "paths": 298,
+    "geometryCopies": 2063,
+    "selectionScore": 1395222,
+    "candidateBytes": {
+      "cohorts": 178710,
+      "intervals": 228412,
+      "dyadic": 490072,
+      "hybrid": 447814
+    },
+    "candidateMetrics": {
+      "cohorts": {
+        "bytes": 178710,
+        "tracks": 297,
+        "paths": 298,
+        "geometryCopies": 2063,
+        "score": 1395222
+      },
+      "intervals": {
+        "bytes": 228412,
+        "tracks": 397,
+        "paths": 398,
+        "geometryCopies": 3272,
+        "score": 1854524,
+        "peakVisibleTracks": 155
+      },
+      "dyadic": {
+        "bytes": 490072,
+        "tracks": 308,
+        "paths": 309,
+        "geometryCopies": 13618,
+        "score": 1751640,
+        "peakVisibleTracks": 7
+      },
+      "hybrid": {
+        "bytes": 447814,
+        "tracks": 316,
+        "paths": 317,
+        "geometryCopies": 12002,
+        "score": 1742150,
+        "peakVisibleTracks": 14
+      }
+    },
+    "skippedCandidates": [
+      "frames"
+    ],
+    "skipReasons": {
+      "frames": "byte lower bound"
+    },
+    "frameError": "zero at sampled grid states",
+    "continuousError": "not certified"
+  },
+  "phasorReport": null
+}

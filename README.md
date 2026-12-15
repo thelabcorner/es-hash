@@ -1,6 +1,11 @@
 <div align="center">
 
-# ESHASH: CRC-32 and SHA-256 for Adobe ExtendScript (ES3)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme-hero/hero-still.svg">
+  <img src="assets/readme-hero/hero.svg" alt="ESHASH. Streaming CRC-32. SHA-256. One input perturbation propagates into a distinct SHA-256 bit field." width="100%">
+</picture>
+
+CRC-32 and SHA-256 for Adobe ExtendScript (ES3)
 
 ## ExtendScript Hash = E.S.HASH
 
