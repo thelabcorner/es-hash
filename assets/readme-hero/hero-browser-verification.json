@@ -1,7 +1,7 @@
 {
   "repo": "es-hash",
-  "svgSha256": "92876fef7cc22a046ed724197d7dea98b1d70e7eeb3c2cd00cf1eec9f7e3313e",
-  "stillSha256": "db990156cb9adca81c2d2f913038acc9b8fc70829257f436fbc33dc5c9f01b15",
+  "svgSha256": "38faf8f6aff3960400d5cfdfdf2e5ae3d802a75bf1dadb0dc12256548256b961",
+  "stillSha256": "b5a857e8790f590da10fd060c1078b2037a743ab835186cb20eca8d08893f231",
   "browser": "Chromium 159.0.8154.59",
   "viewport": [
     600,
@@ -18,14 +18,20 @@
       },
       {
         "x": 49,
-        "w": 254.65011596679688,
+        "w": 254.150390625,
         "y": 231,
         "h": 22
       }
     ],
     "sampledFrames": 4,
     "distinctFrames": 4,
-    "pixelIdenticalLoopSeam": true,
+    "pixelIdenticalLoopSeam": false,
+    "nativeStateSeam": true,
+    "loopSeamRasterDelta": {
+      "identical": false,
+      "changedPixels": 36,
+      "maxChannelDelta": 1
+    },
     "reducedMotion": true,
     "standaloneImagePlayback": true,
     "reducedMotionPictureSource": true,

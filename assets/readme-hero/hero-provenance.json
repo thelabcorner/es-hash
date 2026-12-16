@@ -2,7 +2,7 @@
   "repo": "es-hash",
   "title": "ESHASH",
   "subtitle": "Streaming CRC-32. SHA-256.",
-  "description": "One input perturbation propagates into a distinct SHA-256 bit field.",
+  "description": "One input bit flips. The fingerprint matrix changes to the actual SHA-256 digest of the modified bytes; highlighted cells mark the digest bits that changed.",
   "versions": {
     "sieve": "15ce4ab6d9b5021e63f156a1c1683f36158a179f",
     "phasor": "00c45d604b15c9178000f2b9d264e4b5a2deba2d"
@@ -15,77 +15,220 @@
   ],
   "duration": 10000,
   "fps": 16,
-  "svgSha256": "92876fef7cc22a046ed724197d7dea98b1d70e7eeb3c2cd00cf1eec9f7e3313e",
-  "stillSha256": "db990156cb9adca81c2d2f913038acc9b8fc70829257f436fbc33dc5c9f01b15",
+  "svgSha256": "38faf8f6aff3960400d5cfdfdf2e5ae3d802a75bf1dadb0dc12256548256b961",
+  "stillSha256": "b5a857e8790f590da10fd060c1078b2037a743ab835186cb20eca8d08893f231",
   "sieveReport": {
     "strategy": "cohorts",
     "objective": "playback",
-    "width": 216,
-    "height": 156,
-    "columns": 216,
-    "rows": 156,
-    "cells": 33696,
+    "width": 320,
+    "height": 224,
+    "columns": 320,
+    "rows": 224,
+    "cells": 71680,
     "intervals": 160,
-    "sampleCount": 5425056,
+    "sampleCount": 11540480,
     "durationMs": 10000,
     "fps": 16,
-    "bytes": 178710,
-    "staticCells": 31633,
-    "dynamicCells": 2063,
-    "changedCells": 4458,
+    "bytes": 537323,
+    "staticCells": 62061,
+    "dynamicCells": 9619,
+    "changedCells": 19238,
     "loopSeamCells": 0,
-    "cohorts": 297,
-    "tracks": 297,
-    "paths": 298,
-    "geometryCopies": 2063,
-    "selectionScore": 1395222,
+    "cohorts": 2,
+    "tracks": 2,
+    "paths": 3,
+    "geometryCopies": 9619,
+    "selectionScore": 545515,
     "candidateBytes": {
-      "cohorts": 178710,
-      "intervals": 228412,
-      "dyadic": 490072,
-      "hybrid": 447814
+      "frames": 776765,
+      "cohorts": 537323,
+      "intervals": 657373,
+      "dyadic": 1453092,
+      "hybrid": 657373
     },
     "candidateMetrics": {
+      "frames": {
+        "bytes": 776765,
+        "tracks": 1,
+        "paths": 2,
+        "geometryCopies": 13994,
+        "score": 3111156,
+        "peakVisibleTracks": 1
+      },
       "cohorts": {
-        "bytes": 178710,
-        "tracks": 297,
-        "paths": 298,
-        "geometryCopies": 2063,
-        "score": 1395222
+        "bytes": 537323,
+        "tracks": 2,
+        "paths": 3,
+        "geometryCopies": 9619,
+        "score": 545515
       },
       "intervals": {
-        "bytes": 228412,
-        "tracks": 397,
-        "paths": 398,
-        "geometryCopies": 3272,
-        "score": 1854524,
-        "peakVisibleTracks": 155
+        "bytes": 657373,
+        "tracks": 3,
+        "paths": 4,
+        "geometryCopies": 13994,
+        "score": 669661,
+        "peakVisibleTracks": 1
       },
       "dyadic": {
-        "bytes": 490072,
-        "tracks": 308,
-        "paths": 309,
-        "geometryCopies": 13618,
-        "score": 1751640,
-        "peakVisibleTracks": 7
+        "bytes": 1453092,
+        "tracks": 9,
+        "paths": 10,
+        "geometryCopies": 42851,
+        "score": 1489956,
+        "peakVisibleTracks": 1
       },
       "hybrid": {
-        "bytes": 447814,
-        "tracks": 316,
-        "paths": 317,
-        "geometryCopies": 12002,
-        "score": 1742150,
-        "peakVisibleTracks": 14
+        "bytes": 657373,
+        "tracks": 3,
+        "paths": 4,
+        "geometryCopies": 13994,
+        "score": 669661,
+        "peakVisibleTracks": 1
       }
     },
-    "skippedCandidates": [
-      "frames"
-    ],
-    "skipReasons": {
-      "frames": "byte lower bound"
-    },
+    "skippedCandidates": [],
+    "skipReasons": {},
     "frameError": "zero at sampled grid states",
     "continuousError": "not certified"
   },
-  "phasorReport": null
+  "phasorReport": {
+    "status": "exact",
+    "guarantee": "structural-under-preconditions-not-browser-certified",
+    "effects": [
+      {
+        "target": "story-motion-1",
+        "property": "cx",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-1",
+        "property": "cy",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-1",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-2",
+        "property": "cx",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-2",
+        "property": "cy",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-2",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-3",
+        "property": "cx",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-3",
+        "property": "cy",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-3",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-4",
+        "property": "width",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      },
+      {
+        "target": "story-motion-5",
+        "property": "opacity",
+        "lowering": "native-smil-scalar",
+        "rule": "structural-equivalence-candidate",
+        "browserVerification": "not-run"
+      }
+    ],
+    "bytes": 3366
+  },
+  "design": {
+    "revision": 4,
+    "language": "NCM Illustrator-inspired semantic workflow",
+    "conceptualNotProtocolTrace": true,
+    "semanticDescription": "One input bit flips. The fingerprint matrix changes to the actual SHA-256 digest of the modified bytes; highlighted cells mark the digest bits that changed.",
+    "artboard": [
+      320,
+      224
+    ],
+    "visibleText": "title and subtitle only",
+    "timeline": {
+      "in": [
+        0.11,
+        0.25
+      ],
+      "out": [
+        0.26,
+        0.4
+      ],
+      "event": [
+        0.25,
+        0.42
+      ],
+      "result": [
+        0.42,
+        0.8
+      ],
+      "traces": [
+        {
+          "points": [
+            [
+              90,
+              111
+            ],
+            [
+              102,
+              111
+            ]
+          ],
+          "start": 0.2,
+          "end": 0.26
+        }
+      ]
+    },
+    "proof": {
+      "algorithm": "SHA-256",
+      "before": "4149017e",
+      "after": "4149007e",
+      "digestBefore": "6e78d119ede6731926c5e1af7dfe66942c20848969d1bd5e9aa818bce34c875a",
+      "digestAfter": "2d0e3c6ae8f3297206dd8ed353727fa49f799b83e5c9fb7ae93893140f9ff6d9",
+      "hammingDistance": 116
+    },
+    "stillPhase": 0.45625,
+    "cellPitch": 1
+  }
 }

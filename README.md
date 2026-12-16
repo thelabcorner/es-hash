@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme-hero/hero-still.svg">
-  <img src="assets/readme-hero/hero.svg" alt="ESHASH. Streaming CRC-32. SHA-256. One input perturbation propagates into a distinct SHA-256 bit field." width="100%">
+  <img src="assets/readme-hero/hero.svg" alt="ESHASH. Streaming CRC-32. SHA-256. One input bit flips. The fingerprint matrix changes to the actual SHA-256 digest of the modified bytes; highlighted cells mark the digest bits that changed." width="100%">
 </picture>
 
 CRC-32 and SHA-256 for Adobe ExtendScript (ES3)
