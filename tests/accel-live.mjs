@@ -16,6 +16,9 @@ const bundlePath = BUNDLE.replace(/\\/g, '/').replace(/"/g, '\\"');
 writeFileSync(PROBE, [
   '#target illustrator',
   '(function () {',
+  '  var g=$.global,names=["ESHASH","ESPAK","ESPACK","ESB64","__ESPAK_LIBRARIES__","atob","btoa"],saved=[],i;',
+  '  for(i=0;i<names.length;i++)saved[i]=[Object.prototype.hasOwnProperty.call(g,names[i]),g[names[i]]];',
+  '  var folders=ExternalObject.searchFolders;try {',
   '  $.global["ESHASH"] = null;',
   '  $.global["ESPAK"] = null;',
   '  $.global["ESB64"] = null;',
@@ -27,10 +30,10 @@ writeFileSync(PROBE, [
   '  function check(name, value) { out.checks.push({ name: name, ok: value === true }); if (value !== true) throw new Error(name); }',
   '  try {',
   '    check("globals", !!H && !!P);',
-  '    check("single ESPAK runtime", P.version === "0.5.0" && P.config.bundleName === "eshash");',
+  '    check("single ESPAK runtime", P.version === "0.5.1" && P.config.bundleName === "eshash");',
   '    check("ESB64 dependency activated transitively", !!$.global["ESB64"] && typeof $.global["ESB64"].atob === "function");',
   '    check("payload", P.config.payloads.length === 1 && P.config.payloads[0].name === "ESHASHNative");',
-  '    check("shared accel", P.config.accel && P.config.accel.name === "ESB64Native" && P.config.accel.version === "2");',
+  '    check("shared accel", P.config.accel && P.config.accel.name === "ESB64Native" && P.config.accel.version === "3");',
   '    check("auto espack", H.espack && H.espack.ok === true);',
   '    var s = H.nativeStatus();',
   '    check("adopted", s.loaded === true && s.source === "espack" && s.owned === false && s.abiRevision === 1);',
@@ -48,6 +51,7 @@ writeFileSync(PROBE, [
   '  } catch (error) { out.error = String(error); }',
   '  try { if (H) H.unloadNative(); } catch (ignoreUnload) {}',
   '  return out.toSource();',
+  '  } finally {ExternalObject.searchFolders=folders;for(i=names.length-1;i>=0;i--){try{if(saved[i][0])g[names[i]]=saved[i][1];else delete g[names[i]];}catch(e){}}}',
   '}());'
 ].join('\n'), 'utf8');
 

@@ -113,7 +113,7 @@ async function buildAccel() {
   const payloadDll = join(DIST, 'native', 'release', 'ESHASHNative.dll');
   if (!existsSync(espackBuild)) return accelSkip('sibling espack build tool is unavailable');
   if (!existsSync(payloadDll)) return accelSkip('native release DLL missing; run npm run build:native');
-  if (!existsSync(ESB64_MANIFEST)) return accelSkip('current ESB64 v2 composition manifest missing; build ../esb64 first');
+  if (!existsSync(ESB64_MANIFEST)) return accelSkip('current ESB64 composition manifest missing; build ../esb64 first');
 
   const facadePath = join(DIST, 'ESHASH.facade.jsx');
   const facadeText = readFileSync(join(DIST, 'ESHASH.jsx'), 'utf8');
@@ -127,6 +127,8 @@ async function buildAccel() {
   const espackLibraries = await import(new URL('../espack/espack-libraries.mjs', import.meta.url).href);
   const manifestOut = join(DIST, 'ESHASH.manifest.json');
   const payloadBytes = readFileSync(payloadDll);
+  const upstream = JSON.parse(readFileSync(ESB64_MANIFEST,'utf8'));
+  if(!upstream.libraries.some(l=>l.id==='esb64'&&l.version===esb64Package.version))throw Error('ESB64 package and manifest mismatch');
   const library = espackLibraries.libraryFromFile({
     id: 'eshash',
     version: packageInfo.version,

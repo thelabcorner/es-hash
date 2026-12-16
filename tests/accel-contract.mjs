@@ -19,7 +19,8 @@ assert.equal(manifest.version, 2);
 assert.equal(manifest.bundleName, 'eshash');
 assert.equal(manifest.payloads.length, 1);
 assert.equal(manifest.composer.name, 'espack');
-assert.equal(manifest.composer.version, '0.5.0');
+const espackPkg=JSON.parse(readFileSync(join(ROOT,'..','espack','package.json'),'utf8'));
+assert.equal(manifest.composer.version, espackPkg.version);
 assert.equal(manifest.accel.name, esb64Manifest.accel.name);
 assert.equal(manifest.accel.version, esb64Manifest.accel.version);
 assert.deepEqual(Buffer.from(manifest.accel.b64, 'base64'), Buffer.from(esb64Manifest.accel.b64, 'base64'));
@@ -36,9 +37,9 @@ assert.match(facade, /ESPAK\.load\("ESHASHNative"\)/);
 assert.equal(manifest.libraries.map((library) => library.id).join(','), 'esb64,eshash', 'dependency closure is dependency-first');
 const esb64 = manifest.libraries[0];
 const eshash = manifest.libraries[1];
-assert.equal(esb64.version, '1.3.0');
+assert.equal(esb64.version, esb64Manifest.libraries[0].version);
 assert.equal(eshash.version, pkg.version);
-assert.deepEqual(eshash.requires, [{ id: 'esb64', range: '^1.3.0', optional: false }]);
+assert.deepEqual(eshash.requires, [{ id: 'esb64', range: '^'+esb64.version, optional: false }]);
 for (const library of manifest.libraries) {
   const bytes = Buffer.from(library.artifact.b64, 'base64');
   assert.equal(library.artifact.encoding, 'utf8-base64');
@@ -62,7 +63,7 @@ assert.ok(accel.indexOf('var __ESB64_ENTRY__=') < accel.indexOf('var __ESHASH_EN
 assert.ok(min.length > 0);
 assert.match(min, /ESB64/);
 assert.match(min, /ESHASHNative/);
-assert.match(min, /0\.5\.0/);
+assert.ok(min.includes(espackPkg.version));
 
 for (const artifact of [
   'dist/ESHASH.facade.jsx',
